@@ -13,8 +13,8 @@ end
 
 # Load bootloader symbols
 set confirm off
-    add-symbol-file /home/mrak/projects/soul_of_fiona/build/bootloader/bootloader.elf
+    add-symbol-file /home/mrak/projects/ESP-IDF/dashboard/build/bootloader/bootloader.elf
 set confirm on
 
 # Load application symbols
-file /home/mrak/projects/soul_of_fiona/build/lvgl_demo_v9.elf
+file /home/mrak/projects/ESP-IDF/dashboard/build/dashboard.elf

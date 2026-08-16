@@ -1,4 +1,4 @@
-# Install script for directory: /home/mrak/projects/soul_of_fiona/managed_components/espressif__esp_lcd_touch_gt911
+# Install script for directory: /home/mrak/projects/ESP-IDF/dashboard/managed_components/espressif__esp_lcd_touch_gt911
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

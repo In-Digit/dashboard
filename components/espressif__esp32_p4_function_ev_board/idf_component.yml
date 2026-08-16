@@ -13,9 +13,6 @@ dependencies:
   lvgl/lvgl: '>=8,<10'
 description: Board Support Package (BSP) for ESP32-P4 Function EV Board (preview)
 repository: git://github.com/espressif/esp-bsp.git
-repository_info:
-  commit_sha: 0064ab931c38699fc993ee161713ac1d1c0943a5
-  path: bsp/esp32_p4_function_ev_board
 tags:
 - bsp
 targets:

@@ -1,2 +1,2 @@
-source /home/mrak/projects/soul_of_fiona/build/gdbinit/symbols
-source /home/mrak/projects/soul_of_fiona/build/gdbinit/connect
+source /home/mrak/projects/ESP-IDF/dashboard/build/gdbinit/symbols
+source /home/mrak/projects/ESP-IDF/dashboard/build/gdbinit/connect

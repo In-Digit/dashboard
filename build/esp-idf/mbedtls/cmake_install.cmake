@@ -1,4 +1,4 @@
-# Install script for directory: /home/mrak/esp-idf-stable/components/mbedtls
+# Install script for directory: /home/mrak/.espressif/release-v5.5/esp-idf/components/mbedtls
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -39,6 +39,6 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/mrak/projects/soul_of_fiona/build/esp-idf/mbedtls/mbedtls/cmake_install.cmake")
+  include("/home/mrak/projects/ESP-IDF/dashboard/build/esp-idf/mbedtls/mbedtls/cmake_install.cmake")
 endif()
 

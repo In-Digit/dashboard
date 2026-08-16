@@ -1,4 +1,4 @@
-# Install script for directory: /home/mrak/esp-idf-stable/components/lwip
+# Install script for directory: /home/mrak/.espressif/release-v5.5/esp-idf/components/lwip
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

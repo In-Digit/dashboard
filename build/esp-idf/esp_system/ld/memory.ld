@@ -12,7 +12,7 @@
  */
 /*
  * Automatically generated file. DO NOT EDIT.
- * Espressif IoT Development Framework (ESP-IDF) 5.4.3 Configuration Header
+ * Espressif IoT Development Framework (ESP-IDF) 5.5.5 Configuration Header
  */
        
 /* List of deprecated options */
@@ -32,9 +32,6 @@
 /* CPU instruction prefetch padding size for memory protection scenario */
 /* Memory alignment size for PMS */
     /* rtc timer data (s_rtc_timer_retain_mem, see esp_clk.c files). For rtc_timer_data_in_rtc_mem section. */
-/* If the cache size is less than 512KB, then there is a region of RAM
- * above the ROM-reserved region and below the start of the cache.
- */
 MEMORY
 {
   /**
@@ -42,16 +39,15 @@ MEMORY
    *  of the various regions. The 'data access port' dram/drom regions map to the same iram/irom regions but
    *  are connected to the data port of the CPU and eg allow byte-wise access.
    */
-  /* TCM */
-  tcm_idram_seg (RX) : org = 0x30100000, len = 0x2000
+  /* SPM */
+  spm_idram_seg (RX) : org = 0x30100000, len = 0x2000
   /* PSRAM mapped instruction data */
   irom_seg (RX) : org = 0x48000020, len = (0x10000 << 10) - 0x20
   /**
    * Shared data RAM, excluding memory reserved for ROM bss/data/stack.
    * Enabling Bluetooth & Trace Memory features in menuconfig will decrease the amount of RAM available.
    */
-  sram_low (RWX) : org = 0x4FF00000, len = 0x4FF2CBD0 - 0x4FF00000
-  sram_high (RW) : org = 0x4FF40000, len = 0x80000 - 0x40000
+  sram_seg (RWX) : org = 0x4FF00000 + 0x40000, len = 0x4FFAEFC0 - 0x4FF00000 + 0x40000
   /* PSRAM mapped constant data */
   drom_seg (R) : org = 0x48000020, len = (0x10000 << 10) - 0x20
   /* (See irom_seg for meaning of 0x20 offset in the above.) */
@@ -75,23 +71,20 @@ MEMORY
 }
 /* Heap ends at top of dram0_0_seg */
 _heap_end = 0x50000000;
-_data_seg_org = ORIGIN(rtc_data_seg);
 /**
  *  The lines below define location alias for .rtc.data section
  *  P4 has no distinguished LP(RTC) fast and slow memory sections, instead, there is a unified LP_RAM section
  *  Thus, the following region segments are not configurable like on other targets
  */
-REGION_ALIAS("rtc_iram_seg", lp_ram_seg );
-REGION_ALIAS("rtc_data_seg", rtc_iram_seg );
-REGION_ALIAS("rtc_slow_seg", rtc_iram_seg );
-REGION_ALIAS("rtc_data_location", rtc_iram_seg );
+REGION_ALIAS("rtc_text_seg", lp_ram_seg);
+REGION_ALIAS("rtc_data_seg", lp_ram_seg);
+REGION_ALIAS("rtc_slow_seg", lp_ram_seg);
+REGION_ALIAS("rtc_force_fast_seg", lp_ram_seg);
+REGION_ALIAS("rtc_force_slow_seg", lp_ram_seg);
 REGION_ALIAS("rtc_reserved_seg", lp_reserved_seg );
-  REGION_ALIAS("text_seg_low", irom_seg);
-  REGION_ALIAS("rodata_seg_low", drom_seg);
+ REGION_ALIAS("iram_text_seg", sram_seg);
+ REGION_ALIAS("dram_seg", sram_seg);
+  REGION_ALIAS("flash_text_seg", irom_seg);
+  REGION_ALIAS("flash_rodata_seg", drom_seg);
   REGION_ALIAS("ext_ram_seg", drom_seg);
-/**
- *  If rodata default segment is placed in `drom_seg`, then flash's first rodata section must
- *  also be first in the segment.
- */
-  ASSERT(_flash_rodata_dummy_start == ORIGIN(rodata_seg_low),
-         ".flash_rodata_dummy section must be placed at the beginning of the rodata segment.")
+ALIGN_VECTOR_TABLE = 0x40;

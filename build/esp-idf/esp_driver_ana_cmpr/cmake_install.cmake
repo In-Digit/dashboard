@@ -1,4 +1,4 @@
-# Install script for directory: /home/mrak/esp-idf-stable/components/esp_driver_ana_cmpr
+# Install script for directory: /home/mrak/.espressif/release-v5.5/esp-idf/components/esp_driver_ana_cmpr
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

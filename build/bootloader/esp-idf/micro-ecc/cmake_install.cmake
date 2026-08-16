@@ -1,4 +1,4 @@
-# Install script for directory: /home/mrak/esp-idf-stable/components/bootloader/subproject/components/micro-ecc
+# Install script for directory: /home/mrak/.espressif/release-v5.5/esp-idf/components/bootloader/subproject/components/micro-ecc
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

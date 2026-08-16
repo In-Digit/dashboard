@@ -4,6 +4,6 @@
 
 method=source_dir
 command=
-source_dir=/home/mrak/esp-idf-stable/components/bootloader/subproject
+source_dir=/home/mrak/.espressif/release-v5.5/esp-idf/components/bootloader/subproject
 work_dir=
 

@@ -1,4 +1,4 @@
-# Install script for directory: /home/mrak/esp-idf-stable/components/riscv
+# Install script for directory: /home/mrak/.espressif/release-v5.5/esp-idf/components/riscv
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

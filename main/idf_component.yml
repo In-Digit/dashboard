@@ -1,8 +1,12 @@
-## IDF Component Manager Manifest File
 dependencies:
   lvgl/lvgl:
     version: 9.2.*
     public: true
-  espressif/esp_lcd_jd9165: "*"
-  espressif/esp_h264: ^1.1.2
-  espressif/esp-dsp: ^1.7.0
+  espressif/esp_lvgl_port: "2.7.2"
+  espressif/esp32_p4_function_ev_board: "*"
+  espressif/esp_codec_dev: "^1.2.0"
+  # (можно также добавить другие, если потребуются)
+  espressif/esp_wifi_remote:
+    version: '*'
+  espressif/esp_hosted:
+    version: '*'

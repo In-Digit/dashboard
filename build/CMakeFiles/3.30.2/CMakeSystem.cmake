@@ -1,9 +1,9 @@
-set(CMAKE_HOST_SYSTEM "Linux-6.6.87.2-microsoft-standard-WSL2")
+set(CMAKE_HOST_SYSTEM "Linux-7.0.0-29-generic")
 set(CMAKE_HOST_SYSTEM_NAME "Linux")
-set(CMAKE_HOST_SYSTEM_VERSION "6.6.87.2-microsoft-standard-WSL2")
+set(CMAKE_HOST_SYSTEM_VERSION "7.0.0-29-generic")
 set(CMAKE_HOST_SYSTEM_PROCESSOR "x86_64")
 
-include("/home/mrak/esp-idf-stable/tools/cmake/toolchain-esp32p4.cmake")
+include("/home/mrak/.espressif/release-v5.5/esp-idf/tools/cmake/toolchain-esp32p4.cmake")
 
 set(CMAKE_SYSTEM "Generic")
 set(CMAKE_SYSTEM_NAME "Generic")

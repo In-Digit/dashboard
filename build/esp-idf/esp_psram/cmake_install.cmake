@@ -1,4 +1,4 @@
-# Install script for directory: /home/mrak/esp-idf-stable/components/esp_psram
+# Install script for directory: /home/mrak/.espressif/release-v5.5/esp-idf/components/esp_psram
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -35,5 +35,15 @@ endif()
 # Set path to fallback-tool for dependency-resolution.
 if(NOT DEFINED CMAKE_OBJDUMP)
   set(CMAKE_OBJDUMP "/home/mrak/.espressif/tools/riscv32-esp-elf/esp-14.2.0_20260121/riscv32-esp-elf/bin/riscv32-esp-elf-objdump")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("/home/mrak/projects/ESP-IDF/dashboard/build/esp-idf/esp_psram/device/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("/home/mrak/projects/ESP-IDF/dashboard/build/esp-idf/esp_psram/xip_impl/cmake_install.cmake")
 endif()
 

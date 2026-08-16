@@ -1,4 +1,4 @@
-# Install script for directory: /home/mrak/projects/soul_of_fiona/managed_components/espressif__cjson
+# Install script for directory: /home/mrak/projects/ESP-IDF/dashboard/managed_components/espressif__cjson
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

@@ -1,3 +1,0 @@
-info: INFO: Symbol BSP_I2S_NUM defined in multiple locations (see below). Please check if this is a correct behavior or a random name match:
-    /home/mrak/projects/soul_of_fiona/components/espressif__esp32_p4_function_ev_board/Kconfig:30
-    /home/mrak/projects/soul_of_fiona/components/bsp_extra/Kconfig:2

@@ -1,4 +1,4 @@
-# Install script for directory: /home/mrak/projects/soul_of_fiona/managed_components/lvgl__lvgl
+# Install script for directory: /home/mrak/projects/ESP-IDF/dashboard/managed_components/lvgl__lvgl
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

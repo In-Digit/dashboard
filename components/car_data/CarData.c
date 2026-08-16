@@ -80,6 +80,8 @@ void CarData_init(CarData* data) {
 
     data->fuelPrice = 63.7f;
     data->fuelCalibrationFactor = 1.0f;
+    data->fuelManualSetTimeMs = 0;
+    data->fuel_calib_flags = FUEL_CALIB_NONE;
     data->lastFullOdoKm = 0;
     data->totalRefuelSinceLastFull = 0.0f;
     data->calculatedFuelSinceLastFull = 0.0f;
@@ -111,6 +113,26 @@ void CarData_init(CarData* data) {
     data->damperAutoMode = true;
     data->fanManualPWM = 0;
     data->climateManualPWM = 0;
+
+    data->arduino_coolant_temp = 0.0f;
+    data->arduino_coolant_dirty = false;
+    data->arduino_fan_mode = 1;
+    data->arduino_mode_from_screen = false;
+    data->arduino_temp_offset = 0.0f;
+    data->arduino_offset_received = false;
+    data->arduino_offset_pending = false;
+
+    data->climate_target_temp = 22.0f;
+    data->cabin_temp = 22.0f;
+    data->heater_pwm = 0;
+    data->climate_target_dirty = false;
+    data->cabin_temp_dirty = false;
+    data->heater_pwm_dirty = false;
+
+    data->climateCalibStartPoint = 0;
+    data->climateCalibStopPoint = 0;
+    data->climateCalibNoiseLow = 0;
+    data->climateCalibNoiseHigh = 0;
 
     strncpy(data->wifiSsid1, "Tri-Al(m)", sizeof(data->wifiSsid1)-1);
     strncpy(data->wifiPass1, "Ford-Fiona", sizeof(data->wifiPass1)-1);
@@ -172,7 +194,6 @@ void CarData_init(CarData* data) {
     memset(&data->trip_rx, 0, sizeof(data->trip_rx));
     memset(&data->day_rx, 0, sizeof(data->day_rx));
 
-    // --------------- ЯРКОСТЬ ---------------
     data->backlight_brightness     = 80;
     data->backlight_min_brightness = 5;
     data->light_threshold_dark     = 20;
@@ -181,21 +202,16 @@ void CarData_init(CarData* data) {
     data->ambient_light_synth      = 50;
     data->ambient_light_raw        = 0;
 
-    // --------------- ТЕМА ФОНА ---------------
     data->bg_theme = 0;
 
-    // --------------- РУЧНАЯ УСТАНОВКА ВРЕМЕНИ ---------------
     data->time_set_manually = false;
 
-    // --------------- ТЕПЛОВАЯ ПАМЯТЬ ---------------
     data->last_valid_coolant_temp = INT_MIN;
 
-    // --------------- ЦВЕТА ТОНАЛЬНОСТЕЙ ---------------
     data->color_tone_neutral = 0x9EEFFC;
     data->color_tone_funny   = 0xFFB6C1;
     data->color_tone_serious = 0x00FF00;
 
-    // --------------- IMU ---------------
     data->accel_x = 0.0f;
     data->accel_y = 0.0f;
     data->accel_z = 0.0f;
@@ -206,13 +222,86 @@ void CarData_init(CarData* data) {
     data->tilt_pitch = 0;
     data->calib_status = 0;
 
-    // Пиковые перегрузки – начинаем с нуля, дальше автообновление
     data->max_pos_accel_g = 0.0f;
     data->max_neg_accel_g = 0.0f;
 
     data->accelDirty = false;
     data->gyroDirty  = false;
     data->tiltDirty  = false;
+
+    data->trip_force_active = false;
+
+    data->gps_lat = 0.0;
+    data->gps_lon = 0.0;
+    data->gps_speed = 0.0f;
+    data->gps_satellites = 0;
+    data->gps_valid = false;
+    data->gps_last_nmea[0] = '\0';
+    data->gps_nmea_buf_idx = 0;
+    data->gps_nmea_buf_count = 0;
+    memset(data->gps_nmea_buf, 0, sizeof(data->gps_nmea_buf));
+
+    data->gw_rx_pin = 47;
+    data->gw_tx_pin = 46;
+    data->gw_baud_rate = 921600;
+    data->gw_configured = false;
+
+    data->arduino_rx_pin = 33;
+    data->arduino_tx_pin = 32;
+    data->arduino_baud_rate = 115200;
+    data->arduino_configured = false;
+
+    data->gps_rx_pin = 27;
+    data->gps_tx_pin = 26;
+    data->gps_baud_rate = 9600;
+    data->gps_configured = false;
+
+    data->odoManualSetTimeMs = 0;
+    
+    data->day_max_speed = 0;
+    data->day_avg_speed = 0;
+    data->day_avg_consumption_x10 = 0;
+    data->day_stats_valid = false;
+
+    data->l100kmValue = 0.0f;
+    data->l100kmDirty = false;
+
+    data->trip_active = false;
+    data->force_trip_active = false;
+    data->trip_start_time = 0;
+    data->trip_elapsed_sec = 0;
+    data->trip_pause_sec = 0;
+    data->trip_distance_m = 0;
+    data->trip_fuel_liters = 0.0f;
+    data->trip_max_speed = 0;
+    data->trip_max_lph_x10 = 0;
+    data->trip_aggressive_count = 0;
+    data->trip_full_throttle_count = 0;
+    data->trip_moving_sec = 0;
+    data->trip_auto_stop_enabled = true;
+    memset(data->drive_cycles, 0, sizeof(data->drive_cycles));
+    data->drive_cycle_count = 0;
+    data->drive_cycle_last_save_time = 0;
+
+    data->trip_start_fuel = 0.0f;
+    data->trip_start_odo = 0;
+    data->cycle_start_fuel = 0.0f;
+    data->cycle_start_odo = 0;
+    data->engine_cycle_fuel_used = 0.0f;
+    data->internet_mode_active = false;
+    data->ftp_server_active = false;
+
+    data->climate_cabin_temp = 22.0f;
+    data->climate_humidity = 50.0f;
+    data->climate_ntc_driver_feet = 25.0f;
+    data->climate_ntc_outlet = 30.0f;
+    data->climate_ntc_outside = 10.0f;
+    data->climate_flow_angle = 90;
+    data->climate_temp_angle = 90;
+    data->climate_auto_mode = 1;
+    data->climate_preset = 1;
+    data->climate_inlet_relay = 0;
+    data->climate_data_updated = false;
 }
 
 uint32_t CarData_getFuelColor(const CarData* data) {
@@ -304,6 +393,10 @@ void CarData_Unlock(void) {
     if (g_carDataMutex != NULL) {
         xSemaphoreGive(g_carDataMutex);
     }
+}
+
+size_t CarData_get_size(void) {
+    return sizeof(CarData);
 }
 
 void CarData_set_time_synced(bool synced) {

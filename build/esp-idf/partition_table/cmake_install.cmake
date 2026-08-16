@@ -1,4 +1,4 @@
-# Install script for directory: /home/mrak/esp-idf-stable/components/partition_table
+# Install script for directory: /home/mrak/.espressif/release-v5.5/esp-idf/components/partition_table
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

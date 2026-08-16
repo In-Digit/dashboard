@@ -6,22 +6,22 @@ cmake_minimum_required(VERSION 3.5)
 # If CMAKE_DISABLE_SOURCE_CHANGES is set to true and the source directory is an
 # existing directory in our source tree, calling file(MAKE_DIRECTORY) on it
 # would cause a fatal error, even though it would be a no-op.
-if(NOT EXISTS "/home/mrak/esp-idf-stable/components/bootloader/subproject")
-  file(MAKE_DIRECTORY "/home/mrak/esp-idf-stable/components/bootloader/subproject")
+if(NOT EXISTS "/home/mrak/.espressif/release-v5.5/esp-idf/components/bootloader/subproject")
+  file(MAKE_DIRECTORY "/home/mrak/.espressif/release-v5.5/esp-idf/components/bootloader/subproject")
 endif()
 file(MAKE_DIRECTORY
-  "/home/mrak/projects/soul_of_fiona/build/bootloader"
-  "/home/mrak/projects/soul_of_fiona/build/bootloader-prefix"
-  "/home/mrak/projects/soul_of_fiona/build/bootloader-prefix/tmp"
-  "/home/mrak/projects/soul_of_fiona/build/bootloader-prefix/src/bootloader-stamp"
-  "/home/mrak/projects/soul_of_fiona/build/bootloader-prefix/src"
-  "/home/mrak/projects/soul_of_fiona/build/bootloader-prefix/src/bootloader-stamp"
+  "/home/mrak/projects/ESP-IDF/dashboard/build/bootloader"
+  "/home/mrak/projects/ESP-IDF/dashboard/build/bootloader-prefix"
+  "/home/mrak/projects/ESP-IDF/dashboard/build/bootloader-prefix/tmp"
+  "/home/mrak/projects/ESP-IDF/dashboard/build/bootloader-prefix/src/bootloader-stamp"
+  "/home/mrak/projects/ESP-IDF/dashboard/build/bootloader-prefix/src"
+  "/home/mrak/projects/ESP-IDF/dashboard/build/bootloader-prefix/src/bootloader-stamp"
 )
 
 set(configSubDirs )
 foreach(subDir IN LISTS configSubDirs)
-    file(MAKE_DIRECTORY "/home/mrak/projects/soul_of_fiona/build/bootloader-prefix/src/bootloader-stamp/${subDir}")
+    file(MAKE_DIRECTORY "/home/mrak/projects/ESP-IDF/dashboard/build/bootloader-prefix/src/bootloader-stamp/${subDir}")
 endforeach()
 if(cfgdir)
-  file(MAKE_DIRECTORY "/home/mrak/projects/soul_of_fiona/build/bootloader-prefix/src/bootloader-stamp${cfgdir}") # cfgdir has leading slash
+  file(MAKE_DIRECTORY "/home/mrak/projects/ESP-IDF/dashboard/build/bootloader-prefix/src/bootloader-stamp${cfgdir}") # cfgdir has leading slash
 endif()

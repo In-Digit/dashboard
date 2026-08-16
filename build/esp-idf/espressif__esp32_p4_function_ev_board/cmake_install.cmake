@@ -1,4 +1,4 @@
-# Install script for directory: /home/mrak/projects/soul_of_fiona/components/espressif__esp32_p4_function_ev_board
+# Install script for directory: /home/mrak/projects/ESP-IDF/dashboard/components/espressif__esp32_p4_function_ev_board
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

@@ -1,59 +1,260 @@
-# Minimal configuration for FIONA HMI (ESP32-P4, JD9165, LVGL9)
+# This file was generated using idf.py save-defconfig or menuconfig [D] key. It can be edited manually.
+# Espressif IoT Development Framework (ESP-IDF) 5.4.3 Project Minimal Configuration
+#
 CONFIG_IDF_TARGET="esp32p4"
+
+#
+# Serial flasher config
+#
 CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
 CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+# end of Serial flasher config
+
+#
+# Partition Table
+#
 CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_OFFSET=0xa000
+# end of Partition Table
+
+#
+# Compiler options
+#
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+CONFIG_COMPILER_ORPHAN_SECTIONS_PLACE=y
+# end of Compiler options
+
+#
+# Component config
+#
+
+#
+# Bluetooth
+#
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+
+#
+# NimBLE Options
+#
+
+#
+# General
+#
+CONFIG_BT_NIMBLE_PINNED_TO_CORE_1=y
+# end of General
+
+#
+# Host-controller Transport
+#
+CONFIG_BT_NIMBLE_TRANSPORT_UART=n
+# end of Host-controller Transport
+# end of NimBLE Options
+# end of Bluetooth
+
+#
+# HTTP Server
+#
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
+# end of HTTP Server
+
+#
+# Hardware Settings
+#
+
+#
+# Chip revision
+#
+CONFIG_ESP32P4_REV_MIN_100=y
+# end of Chip revision
+# end of Hardware Settings
+
+#
+# Power Management
+#
+CONFIG_PM_SLP_IRAM_OPT=y
+# end of Power Management
+
+#
+# ESP PSRAM
+#
 CONFIG_SPIRAM=y
-CONFIG_SPIRAM_SPEED_200M=y
+
+#
+# PSRAM config
+#
 CONFIG_SPIRAM_XIP_FROM_PSRAM=y
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=4096
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+# end of PSRAM config
+# end of ESP PSRAM
+
+#
+# ESP System Settings
+#
+
+#
+# Cache config
+#
 CONFIG_CACHE_L2_CACHE_256KB=y
 CONFIG_CACHE_L2_CACHE_LINE_128B=y
-CONFIG_ESP_MAIN_TASK_STACK_SIZE=10240
+# end of Cache config
+
+CONFIG_ESP_SYSTEM_PANIC_PRINT_HALT=y
+CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE=4096
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=4096
+CONFIG_ESP_MINIMAL_SHARED_STACK_SIZE=3584
+# end of ESP System Settings
+
+#
+# FAT Filesystem support
+#
+CONFIG_FATFS_LFN_HEAP=y
+# end of FAT Filesystem support
+
+#
+# FreeRTOS
+#
+
+#
+# Kernel
+#
 CONFIG_FREERTOS_HZ=1000
+CONFIG_FREERTOS_VTASKLIST_INCLUDE_COREID=y
+CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y
+# end of Kernel
 
-# BSP: LCD Type 1024x600 (JD9165) and RGB565
-CONFIG_BSP_LCD_TYPE_1024_600=y
-CONFIG_BSP_LCD_COLOR_FORMAT_RGB565=y
+#
+# Extra
+#
+CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM=n
+# end of Extra
+# end of FreeRTOS
 
-# SPIFFS
-CONFIG_BSP_SPIFFS_MOUNT_POINT="/spiffs"
-CONFIG_BSP_SPIFFS_PARTITION_LABEL="storage"
-CONFIG_BSP_SPIFFS_MAX_FILES=10
-CONFIG_BSP_SPIFFS_FORMAT_ON_MOUNT_FAIL=y
-CONFIG_SPIFFS_GENERATE_BINARY=y
+#
+# LWIP
+#
 
-# SD Card
-CONFIG_BSP_SD_MOUNT_POINT="/sdcard"
-CONFIG_BSP_SD_FORMAT_ON_MOUNT_FAIL=y
+#
+# TCP
+#
+CONFIG_LWIP_TCP_OOSEQ_MAX_PBUFS=4
+# end of TCP
+# end of LWIP
 
-# LVGL essential
-CONFIG_LV_USE_CLIB_MALLOC=y
-CONFIG_LV_USE_CLIB_STRING=y
-CONFIG_LV_USE_CLIB_SPRINTF=y
-CONFIG_LV_DEF_REFR_PERIOD=15
-CONFIG_LV_OS_FREERTOS=y
-CONFIG_LV_DRAW_SW_DRAW_UNIT_CNT=2
+#
+# SPI Flash driver
+#
+
+#
+# Auto-detect flash chips
+#
+CONFIG_SPI_FLASH_SUPPORT_GD_CHIP=y
+# end of Auto-detect flash chips
+# end of SPI Flash driver
+
+#
+# Virtual file system
+#
+CONFIG_VFS_MAX_COUNT=15
+# end of Virtual file system
+
+#
+# Wi-Fi Provisioning Manager
+#
+CONFIG_WIFI_PROV_BLE_BONDING=y
+CONFIG_WIFI_PROV_KEEP_BLE_ON_AFTER_PROV=y
+CONFIG_WIFI_PROV_DISCONNECT_AFTER_PROV=n
+# end of Wi-Fi Provisioning Manager
+
+#
+# Board Support Package(ESP32-P4)
+#
+
+#
+# Display
+#
+CONFIG_BSP_LCD_DPI_BUFFER_NUMS=2
+CONFIG_BSP_DISPLAY_LVGL_AVOID_TEAR=y
+CONFIG_BSP_DISPLAY_LVGL_DIRECT_MODE=y
+# end of Display
+# end of Board Support Package(ESP32-P4)
+
+#
+# Wi-Fi Remote
+#
+
+#
+# Wi-Fi configuration
+#
+CONFIG_WIFI_RMT_STATIC_RX_BUFFER_NUM=10
+CONFIG_WIFI_RMT_RX_BA_WIN=6
+# end of Wi-Fi configuration
+# end of Wi-Fi Remote
+
+#
+# LVGL configuration
+#
+
+#
+# Rendering Configuration
+#
+CONFIG_LV_DRAW_SW_SUPPORT_L8=n
+CONFIG_LV_DRAW_SW_SUPPORT_AL88=n
+CONFIG_LV_DRAW_SW_SUPPORT_A8=n
+CONFIG_LV_DRAW_SW_SUPPORT_I1=n
+# end of Rendering Configuration
+
+#
+# Compiler Settings
+#
 CONFIG_LV_ATTRIBUTE_FAST_MEM_USE_IRAM=y
+# end of Compiler Settings
 
-# Fonts
-CONFIG_LV_FONT_MONTSERRAT_14=y
-CONFIG_LV_FONT_MONTSERRAT_20=y
-CONFIG_LV_FONT_MONTSERRAT_24=y
-CONFIG_LV_FONT_MONTSERRAT_32=y
-CONFIG_LV_USE_FONT_COMPRESSED=y
+#
+# Font Usage
+#
 
-# System monitor
-CONFIG_LV_USE_SYSMON=y
+#
+# Enable built-in fonts
+#
+CONFIG_LV_FONT_MONTSERRAT_28=y
+CONFIG_LV_FONT_MONTSERRAT_48=y
+# end of Enable built-in fonts
+# end of Font Usage
 
-# Отключаем всё лишнее
-CONFIG_ESP_WIFI_ENABLED=n
-CONFIG_BT_ENABLED=n
-CONFIG_ESP_ETH_ENABLED=n
-CONFIG_LWIP_ENABLED=n
-CONFIG_MBEDTLS_ENABLED=n
-CONFIG_IEEE802154_ENABLED=n
-CONFIG_OPENTHREAD_ENABLED=n
-CONFIG_USB_HOST_ENABLED=n
-CONFIG_ESP_PHY_ENABLED=n
-CONFIG_ESP_COEX_ENABLED=n
-CONFIG_WPA_SUPPLICANT_ENABLED=n
+#
+# Text Settings
+#
+CONFIG_LV_TXT_BREAK_CHARS=" ,.;:-_"
+# end of Text Settings
+
+#
+# Widget Usage
+#
+CONFIG_LV_CALENDAR_WEEK_STARTS_MONDAY=y
+CONFIG_LV_USE_TABLE=n
+CONFIG_LV_USE_WIN=n
+# end of Widget Usage
+
+#
+# Themes
+#
+CONFIG_LV_THEME_DEFAULT_DARK=y
+# end of Themes
+
+#
+# Others
+#
+CONFIG_LV_USE_FRAGMENT=y
+# end of Others
+
+#
+# Examples
+#
+CONFIG_LV_BUILD_EXAMPLES=n
+# end of Examples
+# end of LVGL configuration
+# end of Component config
+
+CONFIG_IDF_EXPERIMENTAL_FEATURES=y

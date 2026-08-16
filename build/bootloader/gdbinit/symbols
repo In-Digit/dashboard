@@ -17,4 +17,4 @@ set confirm off
 set confirm on
 
 # Load application symbols
-file /home/mrak/projects/soul_of_fiona/build/bootloader/bootloader.elf
+file /home/mrak/projects/ESP-IDF/dashboard/build/bootloader/bootloader.elf

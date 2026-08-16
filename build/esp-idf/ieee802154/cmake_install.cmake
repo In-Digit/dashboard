@@ -1,4 +1,4 @@
-# Install script for directory: /home/mrak/esp-idf-stable/components/ieee802154
+# Install script for directory: /home/mrak/.espressif/release-v5.5/esp-idf/components/ieee802154
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
