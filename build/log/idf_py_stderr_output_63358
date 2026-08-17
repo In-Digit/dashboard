@@ -1,4 +1,0 @@
-Command: cmake -G Ninja -DPYTHON_DEPS_CHECKED=1 -DPYTHON=/home/mrak/.espressif/python_env/idf5.5_py3.14_env/bin/python -DESP_PLATFORM=1 -DIDF_TARGET=esp32p4 -DCCACHE_ENABLE=0 /home/mrak/projects/ESP-IDF/dashboard
-info: INFO: Symbol BSP_I2S_NUM defined in multiple locations (see below). Please check if this is a correct behavior or a random name match:
-    /home/mrak/projects/ESP-IDF/dashboard/components/espressif__esp32_p4_function_ev_board/Kconfig:30
-    /home/mrak/projects/ESP-IDF/dashboard/components/bsp_extra/Kconfig:2
